@@ -53,3 +53,9 @@ The MP3 is encoded at 320 kbps. Sound quality depends on the source audio.
 ## Feedback
 
 If a download fails, include your Windows version, AudDownloader version, the service you used, and the error details when [opening an issue](https://github.com/janekfed/AudDownloader/issues).
+
+## ☕ Support
+
+If you find this tool useful, consider buying me a coffee!
+
+[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
