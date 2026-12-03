@@ -2,57 +2,54 @@
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-Od linku do filmu do pliku MP3 w 320 kb/s.
+**Od linku do filmu do pliku MP3 w 320 kb/s.**
 
-AudDownloader to narzędzie dla systemu Windows, które zapisuje dźwięk z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku. Skopiuj link i uruchom program. AudDownloader zapisze MP3 i otworzy folder wyników.
+AudDownloader zapisuje dźwięk z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku jako MP3. Skopiuj link i otwórz program, aby rozpocząć pobieranie.
 
 [Pobierz AudDownloader](https://github.com/janekfed/AudDownloader/releases/latest)
 
 ## Szybki start
 
-1. Pobierz `AudDownloader_v1.1_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum.
-2. Skopiuj link do filmu do schowka.
-3. Uruchom `AudDownloader_v1.1_PL.vbs`. Jeśli Windows blokuje VBS, uruchom `AudDownloader_v1.1_PL.cmd`.
-4. Jeśli okno poprosi o link, skopiuj go i naciśnij **Enter**.
+1. Pobierz `AudDownloader_v1.2_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum do folderu, w którym chcesz trzymać program.
+2. Uruchom `Utwórz skrót z ikoną.cmd`. Plik utworzy skrót **AudDownloader** w folderze programu i na Pulpicie, po czym sam się usunie.
+3. Skopiuj link do filmu i otwórz skrót. Program rozpocznie pracę automatycznie.
+4. Jeśli aplikacja już czeka na link, skopiuj go i naciśnij **Enter** w oknie programu.
 
-Pliki MP3 trafiają do `Pobrane\AudDownloader`. Jeśli folder Pobrane został przeniesiony, program użyje jego aktualnej lokalizacji.
+Gotowe pliki znajdziesz w `Pobrane\AudDownloader`. Program wykrywa bieżącą lokalizację folderu Pobrane, także po jego przeniesieniu.
 
-## Najważniejsze funkcje
+## Okno aplikacji
 
-- Pobieranie na podstawie linku ze schowka.
-- Zapis MP3 w 320 kb/s CBR, stereo, 44,1 kHz.
-- Okno ze statusem, paskiem postępu i przewijanymi komunikatami.
-- Automatyczne wykrywanie folderu Pobrane i doinstalowywanie brakujących narzędzi.
-- Polska i angielska wersja programu.
+![Podgląd polskiego okna AudDownloader](docs/screenshots/main-pl.png)
 
-## Jak działa program
+*Podgląd przygotowany na podstawie układu aplikacji.*
 
-Przed pobraniem AudDownloader sprawdza dostępność yt-dlp, FFmpeg i FFprobe. Używa wykrytych narzędzi, a brakujące pakiety instaluje przez WinGet. FFprobe jest częścią pakietu FFmpeg. Przy linku z YouTube program doinstalowuje również Deno, jeśli go brakuje.
+| Element | Co pokazuje |
+| --- | --- |
+| Status | Bieżący etap pracy lub prośbę o skopiowanie linku. |
+| Pasek postępu | Trwającą pracę, a gdy da się ją zmierzyć, także postęp. |
+| Przewijane szczegóły | Komunikaty z przebiegu działania i szczegóły błędów, które można skopiować. |
 
-Program pobiera dostępny dźwięk i konwertuje go do MP3. Po zapisaniu pliku otwiera folder wyników i się zamyka. W razie błędu okno zostaje otwarte, żeby można było skopiować szczegóły.
+Okno zawsze używa ciemnego motywu. Po udanym zapisie program otwiera folder wyników i się zamyka. W razie błędu okno pozostaje otwarte z jego szczegółami.
 
-## Prywatność i jakość dźwięku
+## Plik MP3
 
-Konwersja odbywa się na Twoim komputerze. Program korzysta z internetu, aby pobrać materiał i brakujące narzędzia. Jeśli serwis wymaga zalogowania, możesz opcjonalnie dostarczyć plik cookies z własnej sesji.
+AudDownloader pobiera dostępny dźwięk i zapisuje go w pliku MP3 stereo o stałej przepływności **320 kb/s CBR** i częstotliwości próbkowania **44,1 kHz**. Nazwa pliku pochodzi z tytułu filmu. Jeśli nazwa jest już zajęta, program dopisuje numer.
 
-Plik MP3 jest kodowany z przepływnością 320 kb/s. Jakość dźwięku zależy od materiału źródłowego.
+Przed zapisaniem wyniku program sprawdza kodek i przepływność oraz testuje dekodowanie początkowego fragmentu dźwięku. Konwersja odbywa się na Twoim komputerze. Jakość dźwięku zależy od nagrania źródłowego.
 
-## Wymagania
+## Konfiguracja i wymagania
 
-- Windows 10 lub Windows 11 z Windows PowerShell 5.1.
-- Dostęp do internetu.
-- Działający WinGet (Instalator aplikacji), jeśli brakuje potrzebnego narzędzia.
-- Windows Script Host do uruchomienia pliku VBS. Archiwum zawiera również plik startowy CMD.
+Windows 10 lub 11 z Windows PowerShell 5.1 i dostępem do internetu. Działający WinGet (Instalator aplikacji) jest potrzebny, jeśli brakuje narzędzia do pobierania.
 
-## Oprogramowanie zewnętrzne
+Aplikacja korzysta z dostępnych instalacji [yt-dlp](https://github.com/yt-dlp/yt-dlp) oraz [FFmpeg z FFprobe](https://ffmpeg.org/). Brakujące pakiety instaluje przez WinGet. Przy obsłudze linku z YouTube doinstalowuje również [Deno](https://deno.com/), jeśli go brakuje.
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) pobiera materiały z obsługiwanych linków.
-- [FFmpeg i FFprobe](https://ffmpeg.org/) konwertują dźwięk i odczytują parametry materiału.
-- [Deno](https://deno.com/) zapewnia środowisko JavaScript używane przez yt-dlp przy obsłudze YouTube.
+Po rozpakowaniu ZIP pozostaw folder `AudDownloader_Data` obok pliku tworzącego skrót. Jeśli później przeniesiesz aplikację, uruchom wersjonowany plik CMD z folderu `AudDownloader_Data` w nowej lokalizacji, aby odświeżyć skróty.
+
+Jeśli serwis wymaga zalogowania, możesz opcjonalnie umieścić plik cookies z własnej sesji w głównym folderze programu. Użyj nazwy `www.youtube.com_cookies.txt`, `www.instagram.com_cookies.txt` lub `www.facebook.com_cookies.txt`, zależnie od serwisu.
 
 ## Zgłaszanie problemów
 
-Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję AudDownloadera, nazwę serwisu i szczegóły błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/AudDownloader/issues).
+Podaj wersję Windows, wersję AudDownloader, nazwę serwisu i szczegóły błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/AudDownloader/issues).
 
 ## ☕ Wsparcie
 

@@ -2,57 +2,54 @@
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-From a video link to a 320 kbps MP3.
+**From a video link to a 320 kbps MP3.**
 
-AudDownloader is a Windows utility that saves audio from supported YouTube, Instagram Reels, and Facebook links as MP3 files. Copy a link and launch the app. It saves the MP3 and opens the results folder when it’s done.
+AudDownloader saves audio from supported YouTube, Instagram Reels, and Facebook links as MP3 on Windows. Copy a video link and open the app to start.
 
 [Download AudDownloader](https://github.com/janekfed/AudDownloader/releases/latest)
 
 ## Quick Start
 
-1. Download `AudDownloader_v1.1_EN.zip` from **Assets** and extract the entire archive.
-2. Copy the video link to your clipboard.
-3. Run `AudDownloader_v1.1_EN.vbs`. If Windows blocks VBS, run `AudDownloader_v1.1_EN.cmd`.
-4. If the window asks for a link, copy one and press **Enter**.
+1. Download `AudDownloader_v1.2_EN.zip` from **Assets** and extract the entire archive into the folder where you want to keep the app.
+2. Run `Create shortcut with icon.cmd`. It creates an **AudDownloader** shortcut in the app folder and on the Desktop, then removes itself.
+3. Copy a video link and open the shortcut. Processing starts automatically.
+4. If the app is already waiting for a link, copy the link and press **Enter** in the window.
 
-MP3 files are saved in `Downloads\AudDownloader`. If you’ve moved the Windows Downloads folder, the app uses its current location.
+Results appear in `Downloads\AudDownloader`. The app uses the current location of your Windows Downloads folder, including if you’ve moved it.
 
-## Key Features
+## Desktop Window
 
-- Start from a link copied to the clipboard.
-- Save MP3 audio at 320 kbps CBR, stereo, 44.1 kHz.
-- Follow the status, progress bar, and scrollable details in the app window.
-- Detect the Downloads folder and install missing tools automatically.
-- Use the app in English or Polish.
+![AudDownloader desktop window preview in English](docs/screenshots/main-en.png)
 
-## How It Works
+*Illustrative preview based on the application layout.*
 
-AudDownloader checks for yt-dlp, FFmpeg, and FFprobe before downloading. It uses tools it finds and installs missing packages through WinGet. FFprobe comes with FFmpeg. For YouTube links, the app also installs Deno if it’s missing.
+| What you see | What it shows |
+| --- | --- |
+| Status | The current stage or a prompt to copy a link. |
+| Progress bar | Activity and progress when measurable. |
+| Scrollable details | Processing messages and error details you can copy. |
 
-The app downloads the available audio and converts it to MP3. After saving the file, it opens the results folder and closes. If an error occurs, the window stays open so you can copy the details.
+The window always uses a dark theme. It closes after a successful run and opens the results folder. If processing fails, the window stays open so you can read the error.
 
-## Privacy and Audio Quality
+## MP3 Output
 
-Audio conversion runs on your computer. The app uses the internet to retrieve media and download missing tools. If a service requires sign-in, you can optionally supply a cookies file from your own session.
+AudDownloader downloads the available audio and encodes a stereo MP3 at **320 kbps CBR** and **44.1 kHz**. The filename comes from the title of the video. If the name is already in use, the app adds a number.
 
-The MP3 is encoded at 320 kbps. Sound quality depends on the source audio.
+Before publishing the file, the app checks its codec and bitrate and tests the start of the audio for decoding errors. Audio conversion runs locally. Sound quality depends on the source.
 
-## Requirements
+## Setup and Requirements
 
-- Windows 10 or Windows 11 with Windows PowerShell 5.1.
-- Internet access.
-- A working WinGet installation (App Installer) if a required tool is missing.
-- Windows Script Host for the VBS launcher. The ZIP also includes a CMD launcher.
+Windows 10 or 11 with Windows PowerShell 5.1 and internet access. A working WinGet installation (App Installer) is needed if a download tool is missing.
 
-## Third-Party Software
+The app uses installed copies of [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg with FFprobe](https://ffmpeg.org/) when available. It installs missing packages through WinGet, including [Deno](https://deno.com/) if needed for a YouTube link.
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) retrieves media from supported links.
-- [FFmpeg and FFprobe](https://ffmpeg.org/) convert audio and read media properties.
-- [Deno](https://deno.com/) provides the JavaScript runtime used by yt-dlp for YouTube.
+Keep the `AudDownloader_Data` folder next to the shortcut setup file when you extract the ZIP. If you move the app later, run the versioned CMD file inside `AudDownloader_Data` from the new location to refresh the shortcuts.
+
+If a service requires sign-in, you can optionally place a cookies file from your own session in the main app folder. Use `www.youtube.com_cookies.txt`, `www.instagram.com_cookies.txt`, or `www.facebook.com_cookies.txt` as appropriate.
 
 ## Feedback
 
-If a download fails, include your Windows version, AudDownloader version, the service you used, and the error details when [opening an issue](https://github.com/janekfed/AudDownloader/issues).
+Include your Windows version, the AudDownloader version, the service name, and the error details when [opening an issue](https://github.com/janekfed/AudDownloader/issues).
 
 ## ☕ Support
 
