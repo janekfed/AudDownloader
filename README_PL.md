@@ -6,11 +6,11 @@
 
 AudDownloader zapisuje dźwięk z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku jako MP3. Skopiuj link i otwórz program, aby rozpocząć pobieranie.
 
-[Pobierz AudDownloader](https://github.com/janekfed/AudDownloader/releases/latest)
+[Pobierz AudDownloader](https://github.com/janekfed/AudDownloader/raw/refs/heads/main/AudDownloader_v1.7_Windows_x64_PL.zip)
 
 ## Szybki start
 
-1. Pobierz `AudDownloader_v1.2_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum do folderu, w którym chcesz trzymać program.
+1. Pobierz [AudDownloader_v1.7_Windows_x64_PL.zip](https://github.com/janekfed/AudDownloader/raw/refs/heads/main/AudDownloader_v1.7_Windows_x64_PL.zip) i rozpakuj całe archiwum do folderu, w którym chcesz trzymać program.
 2. Uruchom `Utwórz skrót z ikoną.cmd`. Plik utworzy skrót **AudDownloader** w folderze programu i na Pulpicie, po czym sam się usunie.
 3. Skopiuj link do filmu i otwórz skrót. Program rozpocznie pracę automatycznie.
 4. Jeśli aplikacja już czeka na link, skopiuj go i naciśnij **Enter** w oknie programu.
@@ -33,7 +33,7 @@ Okno zawsze używa ciemnego motywu. Po udanym zapisie program otwiera folder wyn
 
 ## Plik MP3
 
-AudDownloader pobiera dostępny dźwięk i zapisuje go w pliku MP3 stereo o stałej przepływności **320 kb/s CBR** i częstotliwości próbkowania **44,1 kHz**. Nazwa pliku pochodzi z tytułu filmu. Jeśli nazwa jest już zajęta, program dopisuje numer.
+AudDownloader pobiera dostępny dźwięk i zapisuje go w pliku MP3 stereo o stałej przepływności **320 kb/s CBR** i częstotliwości próbkowania **44,1 kHz**. Wersja 1.7 pokazuje postęp konwersji i zapisuje tagi ID3. Nazwa ma format „Wykonawca - Tytuł (Remix)”. Konfigurację opcjonalnego dopasowania Spotify opisuje README.txt w archiwum. Jeśli nazwa jest już zajęta, program dopisuje numer.
 
 Przed zapisaniem wyniku program sprawdza kodek i przepływność oraz testuje dekodowanie początkowego fragmentu dźwięku. Konwersja odbywa się na Twoim komputerze. Jakość dźwięku zależy od nagrania źródłowego.
 

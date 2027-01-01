@@ -6,11 +6,11 @@
 
 AudDownloader saves audio from supported YouTube, Instagram Reels, and Facebook links as MP3 on Windows. Copy a video link and open the app to start.
 
-[Download AudDownloader](https://github.com/janekfed/AudDownloader/releases/latest)
+[Download AudDownloader](https://github.com/janekfed/AudDownloader/raw/refs/heads/main/AudDownloader_v1.7_Windows_x64_EN.zip)
 
 ## Quick Start
 
-1. Download `AudDownloader_v1.2_EN.zip` from **Assets** and extract the entire archive into the folder where you want to keep the app.
+1. Download [AudDownloader_v1.7_Windows_x64_EN.zip](https://github.com/janekfed/AudDownloader/raw/refs/heads/main/AudDownloader_v1.7_Windows_x64_EN.zip) and extract the entire archive into the folder where you want to keep the app.
 2. Run `Create shortcut with icon.cmd`. It creates an **AudDownloader** shortcut in the app folder and on the Desktop, then removes itself.
 3. Copy a video link and open the shortcut. Processing starts automatically.
 4. If the app is already waiting for a link, copy the link and press **Enter** in the window.
@@ -33,7 +33,7 @@ The window always uses a dark theme. It closes after a successful run and opens 
 
 ## MP3 Output
 
-AudDownloader downloads the available audio and encodes a stereo MP3 at **320 kbps CBR** and **44.1 kHz**. The filename comes from the title of the video. If the name is already in use, the app adds a number.
+AudDownloader downloads the available audio and encodes a stereo MP3 at **320 kbps CBR** and **44.1 kHz**. Version 1.7 shows encoding progress and writes ID3 tags. Files use the format “Artist - Title (Remix)”. See README.txt in the archive for optional Spotify matching. If the name is already in use, the app adds a number.
 
 Before publishing the file, the app checks its codec and bitrate and tests the start of the audio for decoding errors. Audio conversion runs locally. Sound quality depends on the source.
 
